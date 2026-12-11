@@ -23,10 +23,10 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: public.ecr.aws/l0l7e4u1/3-tier-frontend:latest
+        image: 221039326113.dkr.ecr.us-east-1.amazonaws.com/3-tier-frontend:latest
         imagePullPolicy: Always
         env:
           - name: REACT_APP_BACKEND_URL
-            value: "backend:8080" # assuming backend service is on port 8080
+            value: "/api/tasks" # assuming backend service is on port 8080
         ports:
         - containerPort: 3000
