@@ -57,3 +57,64 @@ Three-tier-project/
 ├── assets/
 └── README.md
 ```
+## ☁️ AWS EC2 and EKS Cluster Setup
+
+### Step 1: AWS EC2 Setup
+
+An AWS EC2 Linux instance was used as the deployment and management server.
+
+The following tools were used:
+
+- AWS CLI
+- kubectl
+- eksctl
+- Docker
+- Git
+
+### Step 2: Create EKS Cluster
+
+AWS Region: `us-east-1`
+
+Cluster Name: `three-tier-cluster`
+
+```bash
+eksctl create cluster \
+  --name three-tier-cluster \
+  --region us-east-1 \
+  --node-type t2.medium \
+  --nodes-min 2 \
+  --nodes-max 2
+```
+
+### Step 3: Create EKS Node Group
+
+A managed node group was configured with two worker nodes.
+
+```bash
+eksctl create nodegroup \
+  --cluster three-tier-cluster \
+  --region us-east-1 \
+  --name three-tier-workers \
+  --node-type t3.small \
+  --nodes 2 \
+  --nodes-min 2 \
+  --nodes-max 2
+```
+
+### Step 4: Configure kubectl
+
+Connect kubectl to the EKS cluster:
+
+```bash
+aws eks update-kubeconfig \
+  --region us-east-1 \
+  --name three-tier-cluster
+```
+
+### Step 5: Verify Cluster Nodes
+
+```bash
+kubectl get nodes
+```
+
+Expected result: Two worker nodes in Ready status.
