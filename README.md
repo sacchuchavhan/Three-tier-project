@@ -272,16 +272,6 @@ Expected result:
 - Delete tasks
 - Manage tasks through a web interface
 
-## 📸 Project Screenshots
-
-### Application Dashboard
-
-![Application Dashboard](assets/Screenshot%202026-12-11%20153022.png)
-
-### Task Management
-
-![Task Management](assets/Screenshot%202026-12-11%20153042.png)
-
 ## 🛠️ Technologies Used in This Project
 
 | Technology | Purpose |
