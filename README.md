@@ -11,7 +11,6 @@ The application is containerized using Docker, images are stored in Amazon ECR, 
 The application is exposed to users through AWS Application Load Balancer (ALB).
 
 ## 🛠️ Technologies Used
-
 - AWS EC2
 - Amazon EKS
 - Amazon ECR
@@ -22,6 +21,17 @@ The application is exposed to users through AWS Application Load Balancer (ALB).
 - React.js
 - AWS Application Load Balancer
 - Git & GitHub
+## 📸 Project Screenshots
+
+### Application Dashboard
+![Application Dashboard](assets/dashboard.png)
+
+### Task Management
+![Task Management](assets/task-management.png)
+
+### AWS EKS Deployment
+![EKS Deployment](assets/eks-deployment.png)
+ 
 
 ## 🏗️ Project Architecture
 
