@@ -127,3 +127,178 @@ kubectl get nodes
 ```
 
 Expected result: Two worker nodes in Ready status.
+
+## ☸️ Kubernetes Deployment
+
+### Step 7: Create Kubernetes Namespace
+
+Create a separate namespace for the application.
+
+```bash
+kubectl create namespace workshop
+```
+
+Verify namespace:
+
+```bash
+kubectl get namespaces
+```
+
+### Step 8: Deploy MongoDB
+
+Apply MongoDB secrets, deployment, and service configurations.
+
+```bash
+kubectl apply -f k8s_manifests/mongo/secrets.yaml
+kubectl apply -f k8s_manifests/mongo/deploy.yaml
+kubectl apply -f k8s_manifests/mongo/service.yaml
+```
+
+Verify MongoDB:
+
+```bash
+kubectl get pods -n workshop
+kubectl get svc -n workshop
+```
+
+### Step 9: Deploy Backend
+
+Deploy the Node.js backend application.
+
+```bash
+kubectl apply -f k8s_manifests/backend-deployment.yaml
+kubectl apply -f k8s_manifests/backend-service.yaml
+```
+
+Verify backend:
+
+```bash
+kubectl get pods -n workshop
+kubectl get svc -n workshop
+```
+
+### Step 10: Deploy Frontend
+
+Deploy the React.js frontend application.
+
+```bash
+kubectl apply -f k8s_manifests/frontend-deployment.yaml
+kubectl apply -f k8s_manifests/frontend-service.yaml
+```
+
+Verify frontend:
+
+```bash
+kubectl get pods -n workshop
+kubectl get svc -n workshop
+```
+
+## 🌐 AWS Application Load Balancer (ALB) Setup
+
+### Step 11: Deploy ALB Ingress
+
+Apply the Ingress configuration to expose the application through AWS Application Load Balancer.
+
+```bash
+kubectl apply -f k8s_manifests/full_stack_lb.yaml
+```
+
+Verify Ingress:
+
+```bash
+kubectl get ingress -n workshop
+```
+
+Check Ingress details:
+
+```bash
+kubectl describe ingress mainlb -n workshop
+```
+
+### Step 12: Get Application Load Balancer URL
+
+```bash
+kubectl get ingress -n workshop
+```
+
+Copy the ALB DNS address from the ADDRESS column.
+
+Open the address in your browser using HTTP:
+
+```text
+http://YOUR-ALB-DNS
+```
+
+The application will be accessible through the AWS Application Load Balancer.
+
+## 🔍 Verify Kubernetes Deployment
+
+Check all application resources:
+
+```bash
+kubectl get all -n workshop
+```
+
+Check running pods:
+
+```bash
+kubectl get pods -n workshop
+```
+
+Check services:
+
+```bash
+kubectl get svc -n workshop
+```
+
+Check Ingress:
+
+```bash
+kubectl get ingress -n workshop
+```
+
+Expected result:
+- MongoDB pod running
+- Backend pod running
+- Frontend pod running
+- Kubernetes services available
+- ALB Ingress created successfully
+
+## ✨ Application Features
+
+- Add new tasks
+- View all tasks
+- Mark tasks as completed
+- Delete tasks
+- Manage tasks through a web interface
+
+## 📸 Project Screenshots
+
+### Application Dashboard
+
+![Application Dashboard](assets/Screenshot%202026-12-11%20153022.png)
+
+### Task Management
+
+![Task Management](assets/Screenshot%202026-12-11%20153042.png)
+
+## 🛠️ Technologies Used in This Project
+
+| Technology | Purpose |
+|---|---|
+| AWS EC2 | Deployment management server |
+| Amazon EKS | Kubernetes cluster |
+| Amazon ECR | Docker image registry |
+| Docker | Containerization |
+| Kubernetes | Container orchestration |
+| MongoDB | Database |
+| Node.js | Backend |
+| React.js | Frontend |
+| AWS ALB | Application access |
+| GitHub | Source code management |
+
+## 🎯 Conclusion
+
+Successfully deployed a Full-Stack Three-Tier To-Do Application on Amazon EKS using Docker, Amazon ECR, Kubernetes, MongoDB, and AWS Application Load Balancer.
+
+This project demonstrates practical hands-on experience with AWS Cloud, Containerization, Kubernetes Orchestration, and DevOps deployment practices.
