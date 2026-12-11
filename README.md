@@ -23,14 +23,13 @@ The application is exposed to users through AWS Application Load Balancer (ALB).
 - Git & GitHub
 ## 📸 Project Screenshots
 
-### Application Dashboard
-![Application Dashboard](assets/dashboard.png)
+## 📸 Project Screenshots
 
-### Task Management
-![Task Management](assets/task-management.png)
+### 1. Application Dashboard
+![Application Dashboard](assets/Screenshot%202026-12-11%20153022.png)
 
-### AWS EKS Deployment
-![EKS Deployment](assets/eks-deployment.png)
+### 2. Task Management
+![Task Management](assets/Screenshot%202026-12-11%20153042.png)
  
 
 ## 🏗️ Project Architecture
